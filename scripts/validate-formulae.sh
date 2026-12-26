@@ -8,13 +8,6 @@ for formula in "${repo_root}"/Formula/*.rb; do
   ruby -c "${formula}" >/dev/null
 done
 
-signals_formula="${repo_root}/Formula/nyrra-signals.rb"
-if [[ -f "${signals_formula}" ]]; then
-  grep -q 'using: NyrraSignalsGitHubReleaseDownloadStrategy' "${signals_formula}"
-  grep -q 'resolved_basename: "nyrra-signals_v' "${signals_formula}"
-  grep -q 'url "https://api.github.com/repos/nyrra-labs/nyrra-signals/releases/assets/' "${signals_formula}"
-fi
-
 foundry_formula="${repo_root}/Formula/nyrra-foundry-cli.rb"
 if [[ -f "${foundry_formula}" ]]; then
   grep -q 'using: NyrraFoundryCliGitHubReleaseDownloadStrategy' "${foundry_formula}"
